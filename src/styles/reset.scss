@@ -1,0 +1,130 @@
+// ============================
+// Vue3 + SCSS 样式重置文件
+// 清除浏览器默认样式，统一基础样式
+// ============================
+
+// 1. 基础重置 - 全局盒模型 + 基础样式
+*,
+*::before,
+*::after {
+  // 统一盒模型，避免宽高计算偏差
+  box-sizing: border-box;
+  // 清除默认内外边距
+  margin: 0;
+  padding: 0;
+  // 防止移动端点击高亮
+  -webkit-tap-highlight-color: transparent;
+}
+
+// 2. 根元素样式（适配Vue3项目的rem/px适配 + 暗黑模式）
+:root {
+  --base-font-size: 16px;
+  --base-line-height: 1.5;
+  // 亮色模式变量
+  --color-text: #0e0505;
+  --color-bg: #ffffff; // 新增：亮色背景
+  --color-bg-secondary: #f5f5f5; // 新增：亮色次要背景
+}
+
+// 暗黑模式变量覆盖
+.dark {
+  --color-text: #e5e5e5; // 暗黑文字色
+  --color-bg: #181818; // 暗黑主背景
+  --color-bg-secondary: #242424; // 暗黑次要背景
+}
+
+// 3. 页面基础样式
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  font-size: var(--base-font-size);
+  line-height: var(--base-line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg); // 关键：使用变量作为背景色
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.2s ease; // 新增：过渡动画更丝滑
+}
+
+// 4. 列表样式重置
+ul,
+ol,
+li {
+  list-style: none;
+}
+
+// 5. 链接样式重置
+a {
+  text-decoration: none;
+  color: inherit;
+  // 点击不跳转时移除手型（可选）
+  cursor: pointer;
+  // 过渡效果（可选）
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:active {
+  color: inherit;
+}
+
+// 6. 表单元素重置
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  // 清除默认边框和轮廓
+  border: none;
+  outline: none;
+  // 清除表单元素默认样式
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+}
+
+// 7. 按钮样式重置
+button {
+  cursor: pointer;
+}
+
+// 8. 图片/视频等媒体元素重置
+img,
+svg,
+video,
+canvas {
+  // 响应式媒体元素
+  max-width: 100%;
+  height: auto;
+  // 清除图片底部空白
+  vertical-align: middle;
+}
+
+// 9. 表格样式重置
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// 10. 清除浮动（兼容旧代码，Vue3中建议用flex/grid）
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+  height: 0;
+  visibility: hidden;
+}
+
+// 11. 清除Vue3组件过渡动画残留（可选）
+.v-enter,
+.v-leave-to {
+  opacity: 0;
+}
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.2s ease;
+}

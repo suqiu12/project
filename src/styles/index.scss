@@ -1,0 +1,15 @@
+//引入默认清除样式
+@import './reset.scss';
+
+//滚动条外观设计
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: $base-menu-bg-color;
+}
+::-webkit-scrollbar-thumb {
+    width: 10px;
+    background-color: lightgray;
+    border-radius: 10px;
+}
